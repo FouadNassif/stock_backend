@@ -23,6 +23,9 @@ export class User {
     @Prop({ default: false })
     isVerified!: boolean;
 
+    @Prop({ type: String, enum: UserRole, default: UserRole.USER })
+    role!: UserRole;
+
     // 6-digit code sent to email
     @Prop({ type: String, default: null })
     verificationCode!: string | null;

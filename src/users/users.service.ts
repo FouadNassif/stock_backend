@@ -33,10 +33,6 @@ export class UsersService {
             filter.role = query.role;
         }
 
-        if (query.skill) {
-            filter.skills = { $in: [query.skill] };
-        }
-
         return this.userModel.find(filter).sort({ createdAt: -1 }).exec();
     }
 
